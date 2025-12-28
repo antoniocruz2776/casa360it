@@ -1,4 +1,4 @@
-import { Home, User, LogOut, Menu, X, MessageSquare, FileText, Settings, Globe } from 'lucide-react';
+import { Home, User, LogOut, Menu, X, MessageSquare, FileText, Settings, Globe, Heart } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../lib/auth';
 import { useI18n } from '../lib/i18n';
@@ -30,6 +30,7 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
 
   const menuItems = user ? [
     { id: 'home', label: t('nav.home'), icon: Home },
+    { id: 'favorites', label: t('favorites.title'), icon: Heart },
     { id: profile?.user_type === 'owner' || profile?.user_type === 'both' ? 'owner-dashboard' : 'tenant-dashboard',
       label: t('nav.dashboard'), icon: Settings },
     { id: 'messages', label: t('nav.messages'), icon: MessageSquare },

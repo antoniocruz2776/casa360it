@@ -9,6 +9,7 @@ import Register from './pages/Register';
 import OwnerDashboard from './pages/OwnerDashboard';
 import TenantDashboard from './pages/TenantDashboard';
 import PropertyDetails from './pages/PropertyDetails';
+import Favorites from './pages/Favorites';
 
 function AppContent() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -32,7 +33,7 @@ function AppContent() {
   };
 
   const renderPage = () => {
-    if (!user && (currentPage === 'owner-dashboard' || currentPage === 'tenant-dashboard' || currentPage === 'messages' || currentPage === 'contracts')) {
+    if (!user && (currentPage === 'owner-dashboard' || currentPage === 'tenant-dashboard' || currentPage === 'messages' || currentPage === 'contracts' || currentPage === 'favorites')) {
       return <Login onNavigate={setCurrentPage} />;
     }
 
@@ -45,6 +46,8 @@ function AppContent() {
         return <OwnerDashboard />;
       case 'tenant-dashboard':
         return <TenantDashboard />;
+      case 'favorites':
+        return <Favorites onPropertyClick={handlePropertyClick} />;
       case 'home':
       default:
         return <Home onPropertyClick={handlePropertyClick} />;

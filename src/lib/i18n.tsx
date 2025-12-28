@@ -152,6 +152,24 @@ const translations: Translations = {
   'userType.owner': { it: 'Proprietario', en: 'Owner', de: 'Eigentümer' },
   'userType.tenant': { it: 'Inquilino', en: 'Tenant', de: 'Mieter' },
   'userType.both': { it: 'Proprietario/Inquilino', en: 'Owner/Tenant', de: 'Eigentümer/Mieter' },
+
+  'favorites.title': { it: 'I Miei Preferiti', en: 'My Favorites', de: 'Meine Favoriten' },
+  'favorites.add': { it: 'Aggiungi ai preferiti', en: 'Add to favorites', de: 'Zu Favoriten hinzufügen' },
+  'favorites.remove': { it: 'Rimuovi dai preferiti', en: 'Remove from favorites', de: 'Von Favoriten entfernen' },
+  'favorites.empty': { it: 'Nessun preferito salvato', en: 'No favorites saved', de: 'Keine Favoriten gespeichert' },
+  'favorites.emptyDesc': { it: 'Inizia ad aggiungere proprietà ai tuoi preferiti', en: 'Start adding properties to your favorites', de: 'Beginnen Sie, Immobilien zu Ihren Favoriten hinzuzufügen' },
+  'favorites.count': { it: 'preferiti', en: 'favorites', de: 'Favoriten' },
+
+  'messages.title': { it: 'Messaggi', en: 'Messages', de: 'Nachrichten' },
+  'messages.inbox': { it: 'Posta in arrivo', en: 'Inbox', de: 'Posteingang' },
+  'messages.sent': { it: 'Inviati', en: 'Sent', de: 'Gesendet' },
+  'messages.compose': { it: 'Nuovo Messaggio', en: 'New Message', de: 'Neue Nachricht' },
+  'messages.send': { it: 'Invia', en: 'Send', de: 'Senden' },
+  'messages.to': { it: 'A', en: 'To', de: 'An' },
+  'messages.subject': { it: 'Oggetto', en: 'Subject', de: 'Betreff' },
+  'messages.message': { it: 'Messaggio', en: 'Message', de: 'Nachricht' },
+  'messages.noMessages': { it: 'Nessun messaggio', en: 'No messages', de: 'Keine Nachrichten' },
+  'messages.unread': { it: 'non letti', en: 'unread', de: 'ungelesen' },
 };
 
 interface I18nContextType {

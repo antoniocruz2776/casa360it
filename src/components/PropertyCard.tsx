@@ -1,6 +1,7 @@
-import { Bed, Bath, Maximize, MapPin } from 'lucide-react';
+import { Bed, Bath, Maximize, MapPin, Heart } from 'lucide-react';
 import { Property } from '../lib/supabase';
 import { useI18n } from '../lib/i18n';
+import { useFavorites } from '../lib/useFavorites';
 
 interface PropertyCardProps {
   property: Property;
@@ -9,6 +10,7 @@ interface PropertyCardProps {
 
 export default function PropertyCard({ property, onClick }: PropertyCardProps) {
   const { t, formatCurrency } = useI18n();
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   const formatPrice = (price: number, type: string) => {
     const formatted = formatCurrency(price);
@@ -24,6 +26,13 @@ export default function PropertyCard({ property, onClick }: PropertyCardProps) {
     };
     return labels[category] || category;
   };
+
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    toggleFavorite(property.id);
+  };
+
+  const favorite = isFavorite(property.id);
 
   return (
     <div
@@ -46,7 +55,18 @@ export default function PropertyCard({ property, onClick }: PropertyCardProps) {
             </span>
           )}
         </div>
-        <div className="absolute top-4 right-4">
+        <div className="absolute top-4 right-4 flex flex-col gap-2">
+          <button
+            onClick={handleFavoriteClick}
+            className={`p-2.5 rounded-full shadow-lg transition-all duration-200 ${
+              favorite
+                ? 'bg-red-500 text-white hover:bg-red-600'
+                : 'bg-white/90 backdrop-blur-sm text-gray-600 hover:bg-white hover:text-red-500'
+            }`}
+            title={favorite ? t('favorites.remove') : t('favorites.add')}
+          >
+            <Heart className={`w-5 h-5 ${favorite ? 'fill-current' : ''}`} />
+          </button>
           <span className="bg-white/90 backdrop-blur-sm text-gray-800 px-4 py-2 rounded-full text-sm font-medium shadow-lg">
             {getCategoryLabel(property.property_category)}
           </span>

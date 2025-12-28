@@ -26,4 +26,46 @@ export type Property = {
   available: boolean;
   created_at: string;
   updated_at: string;
+  owner_id: string | null;
+  status: 'available' | 'rented' | 'maintenance' | 'unavailable';
+  condominium_fee: number;
+  iptu_annual: number;
+  accepts_pets: boolean;
+  furnished: boolean;
+  parking_spaces: number;
+};
+
+export type Favorite = {
+  id: string;
+  user_id: string;
+  property_id: string;
+  created_at: string;
+};
+
+export type Message = {
+  id: string;
+  sender_id: string;
+  recipient_id: string;
+  property_id: string | null;
+  subject: string;
+  message: string;
+  read: boolean;
+  read_at: string | null;
+  created_at: string;
+};
+
+export type Contract = {
+  id: string;
+  property_id: string;
+  owner_id: string;
+  tenant_id: string;
+  start_date: string;
+  end_date: string;
+  monthly_rent: number;
+  deposit_amount: number;
+  status: 'pending' | 'active' | 'expired' | 'cancelled';
+  contract_url: string | null;
+  terms: Record<string, any>;
+  created_at: string;
+  updated_at: string;
 };
